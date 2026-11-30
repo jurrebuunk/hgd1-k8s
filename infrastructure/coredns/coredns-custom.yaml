@@ -13,3 +13,5 @@ data:
   internal.override: |
     rewrite name exact whoami.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
     rewrite name exact mail.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
+    rewrite name exact bifrost.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
+    rewrite name exact ai.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto

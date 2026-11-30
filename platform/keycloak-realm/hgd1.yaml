@@ -90,6 +90,7 @@ userProfile:
 groups:
   - name: admins
     clientRoles:
+      bifrost: [bifrost-admin]
       cloudreve: [cloudreve-admin]
       cypht: [cypht-user]
       cloudflare-zero-trust: [warp]
@@ -102,6 +103,9 @@ groups:
       cloudreve: [cloudreve-user]
 roles:
   client:
+    bifrost:
+      - name: bifrost-admin
+        description: May open the shared AI Gateway administrator dashboard
     cloudreve:
       # Named after the app so a role mapping reads as what it grants.
       - name: cloudreve-admin
@@ -286,6 +290,46 @@ clients:
           access.token.claim: "false"
           userinfo.token.claim: "false"
           introspection.token.claim: "false"
+  # Bifrost (hgd1-bifrost): OAuth2 Proxy gates the shared dashboard on /admins.
+  # Client role bifrost-admin is for app discovery; dashboard access checks groups.
+  - clientId: bifrost
+    name: AI Gateway
+    enabled: true
+    protocol: openid-connect
+    publicClient: false
+    clientAuthenticatorType: client-secret
+    secret: $(env:BIFROST_CLIENT_SECRET)
+    standardFlowEnabled: true
+    implicitFlowEnabled: false
+    directAccessGrantsEnabled: false
+    serviceAccountsEnabled: false
+    frontchannelLogout: false
+    rootUrl: https://bifrost.buunk.org
+    baseUrl: /
+    redirectUris:
+      - https://bifrost.buunk.org/oauth2/callback
+    webOrigins: []
+    attributes:
+      pkce.code.challenge.method: S256
+    defaultClientScopes: [basic, profile, email]
+    optionalClientScopes: []
+    protocolMappers:
+      - name: groups
+        protocol: openid-connect
+        protocolMapper: oidc-group-membership-mapper
+        config:
+          claim.name: groups
+          full.path: "true"
+          id.token.claim: "true"
+          access.token.claim: "true"
+          userinfo.token.claim: "true"
+      - name: audience
+        protocol: openid-connect
+        protocolMapper: oidc-audience-mapper
+        config:
+          included.client.audience: bifrost
+          id.token.claim: "true"
+          access.token.claim: "true"
 # Service accounts. Not people: an app's own login, with only the roles it
 # needs. The hub's sets the picture attribute (manage-users is the smallest
 # realm-management role that can write a user).

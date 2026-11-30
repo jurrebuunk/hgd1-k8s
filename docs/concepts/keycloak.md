@@ -57,6 +57,18 @@ keycloak-config-cli with `$(env:…)`; the app repo has the same value.
 | buunk-hub | `hub` | No roles of its own: it reads every client's roles (`resource_access` in the ID token) to show each person their apps; asks for `offline_access` for 30-day sessions |
 | WARP (Cloudflare Zero Trust) | `cloudflare-zero-trust` | `admins`, `family` → `warp` (may enrol a device; not the admin network); groups go along as the claim `groups` for Gateway rules. See [Internal access](internal-access.md#signing-in-to-warp) |
 
+!!! note "Bifrost registration prepared, not deployed"
+
+    Client `bifrost` and role `bifrost-admin` are prepared on `prepare-bifrost`
+    for [hgd1-bifrost](https://github.com/jurrebuunk/hgd1-bifrost). The existing
+    `admins` group gets the client role for app discovery. OAuth2 Proxy checks
+    the `/admins` group claim to admit dashboard users; everyone admitted has
+    the same shared Bifrost administrator privileges, not separate Bifrost roles.
+    The matching client secret lives in `client-bifrost.sops.yaml` here and
+    `deploy/bifrost/secrets.sops.yaml` in the app repo. No people or existing
+    group memberships are changed. Both endpoints are WARP-only, through internal
+    Traefik and private hostname routes on `hgd1-internal`; no public DNS records.
+
 Cloudreve's OIDC login is a Pro feature upstream; hgd1-cloudreve adds it with
 a patch to the open-source version (its README: *Login through Keycloak*).
 Someone who already had a Cloudreve account gets linked to it only when

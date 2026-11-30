@@ -17,6 +17,23 @@ has a proxied CNAME to `464b884a-410d-4066-8946-0532c41f1978.cfargotunnel.com`.
 | `files-s3.buunk.org` | Cloudreve's S3 gateway (`s3-gateway.cloudreve:80`) | Only `/cloudreve/…` (the bucket); everything else 404 |
 | `hub.buunk.org` | buunk-hub (`hub.hub:80`) | Everything behind its own Keycloak sign-in except `/healthz` (and `/avatars/…` later) |
 
+## Prepared, not published
+
+Bifrost registration is prepared on `prepare-bifrost` as a **WARP-only** app.
+The CoreDNS names and internal Ingresses are prepared; after the Services are
+ready, add private hostname routes on `hgd1-internal` using
+[Publish an internal app](../how-to/publish-an-internal-app.md).
+**Do not add public DNS records or routes to hgd1-apps.** Deployment checks are in the
+[hgd1-bifrost README](https://github.com/jurrebuunk/hgd1-bifrost#deploy).
+
+| Hostname | To | Access |
+| --- | --- | --- |
+| `bifrost.buunk.org` | Internal Traefik → `dashboard.bifrost:80` | WARP + Keycloak `/admins`, shared Bifrost administrator privileges |
+| `ai.buunk.org` | Internal Traefik → `api.bifrost:80` | WARP + Bifrost virtual key; OpenAI-compatible HTTP/SSE API |
+
+Do not publish CLIProxyAPI, Bifrost's loopback listener, or the private dashboard
+adapter. Move these rows to Internal hostnames after private hostname routing is verified.
+
 ## Internal hostnames
 
 Over WARP only (tunnel `hgd1-internal`, a hostname route each, no DNS
