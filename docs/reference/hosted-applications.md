@@ -70,7 +70,7 @@ means changing its repo, not this one.
 | **Cloudreve**, file storage | [`cloudreve.buunk.org`](https://cloudreve.buunk.org) | Public, Keycloak login | [`hgd1-cloudreve`](https://github.com/jurrebuunk/hgd1-cloudreve) | own build `4.19.1-oidc.2` (upstream 4.19.1 + patches) | `cloudreve-db`, S3 bucket `cloudreve` |
 | **buunk-hub**, the people hub | [`hub.buunk.org`](https://hub.buunk.org) | Public, Keycloak login | [`buunk-hub`](https://github.com/jurrebuunk/buunk-hub) | own code `0.8.0` | `hub-db` |
 | **Cypht**, webmail | [`mail.buunk.org`](https://mail.buunk.org) | WARP only, admins | [`hgd1-cypht`](https://github.com/jurrebuunk/hgd1-cypht) | upstream `cypht/cypht:2.15.0` | `cypht-db` |
-| **Bifrost + CLIProxyAPI**, subscription AI gateway | [`bifrost.buunk.org`](https://bifrost.buunk.org), API [`ai.buunk.org/v1`](https://ai.buunk.org/v1) | WARP only, Keycloak admins; private hostname routes pending | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | Bifrost `v2.7.0`, CLIProxyAPI `v8.1.8` | `bifrost-db` (2), `cliproxyapi-db` (2) |
+| **Bifrost + CLIProxyAPI**, subscription AI gateway | [`bifrost.buunk.org`](https://bifrost.buunk.org), API [`ai.buunk.org/v1`](https://ai.buunk.org/v1) | WARP only, Keycloak admins | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | Bifrost `v2.7.0`, CLIProxyAPI `v8.1.8` | `bifrost-db` (2), `cliproxyapi-db` (2) |
 
 What to watch per app:
 
@@ -84,9 +84,9 @@ What to watch per app:
   `deploy/cypht.yaml` and check that the `keycloak_login` module still works.
 
 - **Bifrost**: both app Deployments and databases are healthy, first backups are
-  complete, and internal ingress/TLS/authentication checks passed. The hub card
-  uses `internal: true` and role `bifrost/bifrost-admin`. Complete the private
-  hostname routes on `hgd1-internal`, then connect subscription accounts and verify
+  complete, and ingress/TLS/authentication checks pass over WARP (hostname routes
+  on `hgd1-internal`). The hub card uses `internal: true` and role
+  `bifrost/bifrost-admin`. Next: connect subscription accounts and verify
   billing/streaming; no provider accounts are connected yet. Keep the Bifrost
   encryption key stable. Init containers wait for the databases before app startup.
 
