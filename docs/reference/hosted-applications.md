@@ -23,7 +23,7 @@ kubectl get clusters.postgresql.cnpg.io -A
     NixOS, Ceph, S3, the microVMs, k3s itself and `clusterd` come from
     `nix-hgd1-cluster` and are listed in the cluster docs.
 
-    [Host services](https://jurrebuunk.github.io/nix-hgd1-cluster/reference/hosted-applications/){ .md-button }
+    [Host services](https://jurrebuunk.github.io/nix-hgd1-cluster/reference/host-services/){ .md-button }
 
 ## At a glance
 
