@@ -30,7 +30,7 @@ kubectl get clusters.postgresql.cnpg.io -A
 | Group | Repo | How it updates | Count |
 | --- | --- | --- | --- |
 | [Platform](#platform) | `hgd1-k8s` | Edit the version in this repo, push; Flux applies it | 12 components |
-| [Applications](#applications) | One repo per app | Bump the image in its `deploy/`, push | 3 apps |
+| [Applications](#applications) | One repo per app | Bump the image in its `deploy/`, push | 4 apps |
 
 ## Platform
 
@@ -70,6 +70,7 @@ means changing its repo, not this one.
 | **Cloudreve**, file storage | [`cloudreve.buunk.org`](https://cloudreve.buunk.org) | Public, Keycloak login | [`hgd1-cloudreve`](https://github.com/jurrebuunk/hgd1-cloudreve) | own build `4.19.1-oidc.2` (upstream 4.19.1 + patches) | `cloudreve-db`, S3 bucket `cloudreve` |
 | **buunk-hub**, the people hub | [`hub.buunk.org`](https://hub.buunk.org) | Public, Keycloak login | [`buunk-hub`](https://github.com/jurrebuunk/buunk-hub) | own code `0.8.0` | `hub-db` |
 | **Cypht**, webmail | [`mail.buunk.org`](https://mail.buunk.org) | WARP only, admins | [`hgd1-cypht`](https://github.com/jurrebuunk/hgd1-cypht) | upstream `cypht/cypht:2.15.0` | `cypht-db` |
+| **Bifrost + CLIProxyAPI**, subscription AI gateway | [`bifrost.buunk.org`](https://bifrost.buunk.org), API [`ai.buunk.org/v1`](https://ai.buunk.org/v1) | WARP only, Keycloak admins; private hostname routes pending | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | Bifrost `v2.7.0`, CLIProxyAPI `v8.1.8` | `bifrost-db` (2), `cliproxyapi-db` (2) |
 
 What to watch per app:
 
@@ -82,12 +83,18 @@ What to watch per app:
 - **Cypht**: upstream image, no fork. Bump the tag and digest in
   `deploy/cypht.yaml` and check that the `keycloak_login` module still works.
 
+- **Bifrost**: both app Deployments and databases are healthy, first backups are
+  complete, and internal ingress/TLS/authentication checks passed. The hub card
+  uses `internal: true` and role `bifrost/bifrost-admin`. Complete the private
+  hostname routes on `hgd1-internal`, then connect subscription accounts and verify
+  billing/streaming; no provider accounts are connected yet. Keep the Bifrost
+  encryption key stable. Init containers wait for the databases before app startup.
+
 ### Not running yet
 
 | App | Repo | State |
 | --- | --- | --- |
 | lab-console, the web UI (`lab.buunk.org`) | [`lab-console`](https://github.com/jurrebuunk/lab-console) | Planned. The `clusterd` namespace exists but is empty. See [Web UI](../concepts/web-ui.md). |
-| Bifrost + CLIProxyAPI, subscription AI gateway | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | WARP-only registration prepared on `prepare-bifrost`, not deployed. Keycloak `admins` dashboard; virtual-key API. Two CNPG databases (`bifrost-db`, `cliproxyapi-db`), two instances each. Add private hostname routes on `hgd1-internal` after Services are ready; no public DNS. Hub card uses `internal: true`. |
 
 ## Keeping this page right
 
