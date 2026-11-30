@@ -9,6 +9,7 @@ Facts to look up. No explanations here; follow the links to
 
 <div class="grid cards" markdown>
 
+- :lucide-layout-grid: [**Hosted applications**](hosted-applications.md): the platform and every app I maintain
 - :lucide-boxes: [**Components**](components.md): what runs on the cluster, versions, namespaces
 - :lucide-route: [**Routes and apps**](routes.md): every public hostname and app repo
 - :lucide-lock-keyhole: [**Credentials**](credentials.md): where every secret lives

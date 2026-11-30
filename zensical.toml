@@ -44,6 +44,7 @@ nav = [
   ] },
   { "Reference" = [
     "reference/index.md",
+    "reference/hosted-applications.md",
     "reference/components.md",
     "reference/routes.md",
     "reference/credentials.md",

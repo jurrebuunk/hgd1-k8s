@@ -61,6 +61,14 @@ The hgd1 docs are three sites, each covering only what its repo owns:
 
     [:octicons-arrow-right-24: Reference](reference/index.md)
 
+-   :lucide-layout-grid:{ .lg .middle } **Hosted applications**
+
+    ---
+
+    Everything running on k3s that I maintain: the platform and the apps.
+
+    [:octicons-arrow-right-24: Hosted applications](reference/hosted-applications.md)
+
 -   :lucide-life-buoy:{ .lg .middle } **Troubleshooting**
 
     ---
@@ -99,6 +107,7 @@ flowchart LR
 
 | … | Go to |
 | --- | --- |
+| see what runs on k3s and what I need to maintain | [Hosted applications](reference/hosted-applications.md) |
 | run a new app | [Build an app](how-to/build-an-app.md) |
 | put an app on the internet | [Publish an app](how-to/publish-an-app.md) |
 | see every public hostname and app | [Routes and apps](reference/routes.md) |
