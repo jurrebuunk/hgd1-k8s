@@ -87,7 +87,7 @@ What to watch per app:
 | App | Repo | State |
 | --- | --- | --- |
 | lab-console, the web UI (`lab.buunk.org`) | [`lab-console`](https://github.com/jurrebuunk/lab-console) | Planned. The `clusterd` namespace exists but is empty. See [Web UI](../concepts/web-ui.md). |
-| Bifrost + CLIProxyAPI, subscription AI gateway | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | Registration prepared on `prepare-bifrost`, not deployed. Keycloak `admins` dashboard; virtual-key API. Two CNPG databases (`bifrost-db`, `cliproxyapi-db`), two instances each. Publish routes/DNS only after Services are ready; then move this row to Applications. |
+| Bifrost + CLIProxyAPI, subscription AI gateway | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | WARP-only registration prepared on `prepare-bifrost`, not deployed. Keycloak `admins` dashboard; virtual-key API. Two CNPG databases (`bifrost-db`, `cliproxyapi-db`), two instances each. Add private hostname routes on `hgd1-internal` after Services are ready; no public DNS. Hub card uses `internal: true`. |
 
 ## Keeping this page right
 

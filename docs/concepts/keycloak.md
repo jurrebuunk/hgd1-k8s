@@ -66,7 +66,8 @@ keycloak-config-cli with `$(env:…)`; the app repo has the same value.
     the same shared Bifrost administrator privileges, not separate Bifrost roles.
     The matching client secret lives in `client-bifrost.sops.yaml` here and
     `deploy/bifrost/secrets.sops.yaml` in the app repo. No people or existing
-    group memberships are changed. Tunnel routes and DNS are a later step.
+    group memberships are changed. Both endpoints are WARP-only, through internal
+    Traefik and private hostname routes on `hgd1-internal`; no public DNS records.
 
 Cloudreve's OIDC login is a Pro feature upstream; hgd1-cloudreve adds it with
 a patch to the open-source version (its README: *Login through Keycloak*).
