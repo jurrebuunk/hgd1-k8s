@@ -17,6 +17,23 @@ has a proxied CNAME to `464b884a-410d-4066-8946-0532c41f1978.cfargotunnel.com`.
 | `files-s3.buunk.org` | Cloudreve's S3 gateway (`s3-gateway.cloudreve:80`) | Only `/cloudreve/…` (the bucket); everything else 404 |
 | `hub.buunk.org` | buunk-hub (`hub.hub:80`) | Everything behind its own Keycloak sign-in except `/healthz` (and `/avatars/…` later) |
 
+## Prepared, not published
+
+Bifrost registration is prepared on `prepare-bifrost`; these are **planned**
+hostnames, not live routes or existing DNS records. After the app's Services
+are ready, add them to `infrastructure/cloudflared/config.yaml` and create
+proxied CNAMEs using [Publish an app](../how-to/publish-an-app.md). The exact
+route entries and deployment checks are in the
+[hgd1-bifrost README](https://github.com/jurrebuunk/hgd1-bifrost#deploy).
+
+| Hostname | To | Access |
+| --- | --- | --- |
+| `bifrost.buunk.org` | `dashboard.bifrost.svc.cluster.local:80` | Keycloak `/admins`, shared Bifrost administrator privileges |
+| `ai.buunk.org` | `api.bifrost.svc.cluster.local:80` | OpenAI-compatible HTTP/SSE API, Bifrost virtual key required |
+
+Do not publish CLIProxyAPI, Bifrost's loopback listener, or the private dashboard
+adapter. Move these rows to Public hostnames after publication is verified.
+
 ## Internal hostnames
 
 Over WARP only (tunnel `hgd1-internal`, a hostname route each, no DNS

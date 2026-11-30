@@ -6,3 +6,4 @@ resources:
   - cloudreve.yaml
   - cypht.yaml
   - hub.yaml
+  - bifrost.yaml
