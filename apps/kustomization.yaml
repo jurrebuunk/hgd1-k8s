@@ -7,3 +7,4 @@ resources:
   - cypht.yaml
   - hub.yaml
   - bifrost.yaml
+  - hermes.yaml
