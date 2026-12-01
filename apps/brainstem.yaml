@@ -1,6 +1,7 @@
 # Brainstem (https://brainstem.buunk.org, WARP only), deployed from deploy/
 # in its own repo: a HelmRelease of its published chart plus its Postgres.
-# Only deploy/ is fetched; the rest of the repo is the product's source.
+# Only deploy/ is fetched (and components/, which the include adds: ignore
+# applies after it); the rest of the repo is the product's source.
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
@@ -13,6 +14,7 @@ spec:
   ignore: |
     /*
     !/deploy/
+    !/components/
   include:
     - repository: { name: flux-system }
       fromPath: components
