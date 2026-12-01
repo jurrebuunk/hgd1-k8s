@@ -30,7 +30,7 @@ kubectl get clusters.postgresql.cnpg.io -A
 | Group | Repo | How it updates | Count |
 | --- | --- | --- | --- |
 | [Platform](#platform) | `hgd1-k8s` | Edit the version in this repo, push; Flux applies it | 12 components |
-| [Applications](#applications) | One repo per app | Bump the image in its `deploy/`, push | 4 apps |
+| [Applications](#applications) | One repo per app | Bump the image in its `deploy/`, push | 5 apps |
 
 ## Platform
 
@@ -71,6 +71,7 @@ means changing its repo, not this one.
 | **buunk-hub**, the people hub | [`hub.buunk.org`](https://hub.buunk.org) | Public, Keycloak login | [`buunk-hub`](https://github.com/jurrebuunk/buunk-hub) | own code `0.8.0` | `hub-db` |
 | **Cypht**, webmail | [`mail.buunk.org`](https://mail.buunk.org) | WARP only, admins | [`hgd1-cypht`](https://github.com/jurrebuunk/hgd1-cypht) | upstream `cypht/cypht:2.15.0` | `cypht-db` |
 | **Bifrost + CLIProxyAPI**, subscription AI gateway | [`bifrost.buunk.org`](https://bifrost.buunk.org), API [`ai.buunk.org/v1`](https://ai.buunk.org/v1) | WARP only, Keycloak admins | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | Bifrost `v2.7.0`, CLIProxyAPI `v8.1.8` | `bifrost-db` (2), `cliproxyapi-db` (2) |
+| **Brainstem**, decision runtime and Web UI | [`brainstem.buunk.org`](https://brainstem.buunk.org) | WARP only, Keycloak `brainstem-*` roles | [`brainstem`](https://github.com/jurrebuunk/brainstem) (`deploy/`) | own chart and image `2.2.0` | `brainstem-db` (2) |
 
 What to watch per app:
 
@@ -89,6 +90,10 @@ What to watch per app:
   `bifrost/bifrost-admin`. Next: connect subscription accounts and verify
   billing/streaming; no provider accounts are connected yet. Keep the Bifrost
   encryption key stable. Init containers wait for the databases before app startup.
+- **Brainstem**: my own product; its chart is published on every release.
+  Upgrade by bumping the chart version in `deploy/release.yaml`. The
+  pipeline config lives in its database and is edited in the Web UI. One
+  core holds the Laya model (~1.5 GB, an image volume).
 
 ### Not running yet
 

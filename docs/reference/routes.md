@@ -28,6 +28,7 @@ record), HTTPS through the internal Traefik
 | `mail.buunk.org` | Cypht (`cypht.cypht:80`) | me | Webmail for Migadu mailboxes; sign in with the mailbox password |
 | `bifrost.buunk.org` | Internal Traefik → `dashboard.bifrost:80` | admins | Bifrost dashboard; Keycloak `/admins`, shared Bifrost administrator privileges |
 | `ai.buunk.org` | Internal Traefik → `api.bifrost:80` | apps with a key | Bifrost OpenAI-compatible HTTP/SSE API; Bifrost virtual key required. Never publish CLIProxyAPI or Bifrost's loopback listener |
+| `brainstem.buunk.org` | Internal Traefik → `brainstem-web.brainstem:80` | admins | Brainstem Web UI; Keycloak login, client roles `brainstem-*` → Brainstem roles |
 | `whoami.buunk.org` | `whoami.whoami:80` (`platform/whoami/`) | me | Test app; goes once a real internal app exists |
 
 ## Apps
@@ -38,6 +39,7 @@ record), HTTPS through the internal Traefik
 | Cypht 2.15.0 | <https://mail.buunk.org> (WARP) | [`hgd1-cypht`](https://github.com/jurrebuunk/hgd1-cypht) | `apps/cypht.yaml` | `cypht-db` (2) | |
 | buunk-hub | <https://hub.buunk.org> | [`buunk-hub`](https://github.com/jurrebuunk/buunk-hub) | `apps/hub.yaml` | `hub-db` (2) | `hub-avatars` (later) |
 | Bifrost + CLIProxyAPI | <https://bifrost.buunk.org>, API <https://ai.buunk.org/v1> (WARP) | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | `apps/bifrost.yaml` | `bifrost-db` (2), `cliproxyapi-db` (2) | |
+| Brainstem | <https://brainstem.buunk.org> (WARP) | [`brainstem`](https://github.com/jurrebuunk/brainstem) (`deploy/`) | `apps/brainstem.yaml` | `brainstem-db` (2) | |
 
 ## Platform services
 
