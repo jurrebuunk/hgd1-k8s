@@ -8,3 +8,4 @@ resources:
   - hub.yaml
   - bifrost.yaml
   - hermes.yaml
+  - brainstem.yaml

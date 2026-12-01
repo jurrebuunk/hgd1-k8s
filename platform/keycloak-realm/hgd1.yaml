@@ -91,6 +91,7 @@ groups:
   - name: admins
     clientRoles:
       bifrost: [bifrost-admin]
+      brainstem: [brainstem-admin]
       cloudreve: [cloudreve-admin]
       cypht: [cypht-user]
       cloudflare-zero-trust: [warp]
@@ -106,6 +107,15 @@ roles:
     bifrost:
       - name: bifrost-admin
         description: May open the shared AI Gateway administrator dashboard
+    brainstem:
+      # Brainstem's own roles (auth.oidc.roleMapping in brainstem's
+      # deploy/release.yaml); synced on every sign-in.
+      - name: brainstem-admin
+        description: Administrator in Brainstem
+      - name: brainstem-operator
+        description: Operator in Brainstem (edit and run the pipeline, no users)
+      - name: brainstem-viewer
+        description: Viewer in Brainstem (read only)
     cloudreve:
       # Named after the app so a role mapping reads as what it grants.
       - name: cloudreve-admin
@@ -330,6 +340,46 @@ clients:
           included.client.audience: bifrost
           id.token.claim: "true"
           access.token.claim: "true"
+  # Brainstem (https://brainstem.buunk.org over WARP, deploy/ in
+  # jurrebuunk/brainstem): its own OIDC login. The client roles go into the
+  # ID token as "roles" and map to Brainstem roles; a person without one
+  # can't sign in. Only admins for now. The secret comes from
+  # client-brainstem.sops.yaml.
+  - clientId: brainstem
+    name: Brainstem
+    enabled: true
+    protocol: openid-connect
+    publicClient: false
+    clientAuthenticatorType: client-secret
+    secret: $(env:BRAINSTEM_CLIENT_SECRET)
+    standardFlowEnabled: true
+    implicitFlowEnabled: false
+    directAccessGrantsEnabled: false
+    serviceAccountsEnabled: false
+    frontchannelLogout: false
+    rootUrl: https://brainstem.buunk.org
+    baseUrl: /
+    redirectUris:
+      - https://brainstem.buunk.org/api/auth/oidc/callback
+    webOrigins: []
+    attributes:
+      pkce.code.challenge.method: S256
+      post.logout.redirect.uris: https://brainstem.buunk.org/
+    defaultClientScopes: [basic, profile, email]
+    optionalClientScopes: []
+    protocolMappers:
+      - name: roles
+        protocol: openid-connect
+        protocolMapper: oidc-usermodel-client-role-mapper
+        config:
+          usermodel.clientRoleMapping.clientId: brainstem
+          claim.name: roles
+          jsonType.label: String
+          multivalued: "true"
+          id.token.claim: "true"
+          access.token.claim: "false"
+          userinfo.token.claim: "false"
+          introspection.token.claim: "false"
 # Service accounts. Not people: an app's own login, with only the roles it
 # needs. The hub's sets the picture attribute (manage-users is the smallest
 # realm-management role that can write a user).

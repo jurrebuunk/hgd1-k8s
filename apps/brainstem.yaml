@@ -1,0 +1,36 @@
+# Brainstem (https://brainstem.buunk.org, WARP only), deployed from deploy/
+# in its own repo: a HelmRelease of its published chart plus its Postgres.
+# Only deploy/ is fetched; the rest of the repo is the product's source.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: brainstem
+  namespace: flux-system
+spec:
+  url: https://github.com/jurrebuunk/brainstem
+  ref: { branch: main }
+  interval: 1m
+  ignore: |
+    /*
+    !/deploy/
+  include:
+    - repository: { name: flux-system }
+      fromPath: components
+      toPath: components
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: brainstem
+  namespace: flux-system
+spec:
+  interval: 10m
+  retryInterval: 1m
+  timeout: 20m
+  sourceRef: { kind: GitRepository, name: brainstem }
+  path: ./deploy
+  prune: true
+  wait: true
+  decryption:
+    provider: sops
+    secretRef: { name: sops-age }
