@@ -367,8 +367,8 @@ flowchart LR
       `groups=<group>` claim) is checked; added per app when it's published.
 - [ ] Try it with a real family account (sign in to WARP, see the
       default deny until an app allows them).
-- [ ] First real internal app: `lab-console` at `lab.buunk.org`; then
-      remove `whoami`.
+- [ ] First real internal app: `lab-console` at `lab.buunk.org`.
+- [x] Remove the `whoami` test app (2026-12-01).
 
 ## Needed from other repos
 

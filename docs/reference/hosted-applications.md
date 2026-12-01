@@ -52,12 +52,6 @@ files are in [Components](components.md).
 | metrics-server | `kube-system` | v0.9.0 | `infrastructure/metrics-server` |
 | Pod monitoring: vmagent, kube-state-metrics, Vector | `monitoring` | v1.155.0, v2.20.0, 0.61.0 | `infrastructure/monitoring` |
 | Keycloak + operator (`auth.buunk.org`) | `keycloak` | 26.8.2 | `infrastructure/keycloak-operator`, `platform/keycloak` |
-| whoami (test app, `whoami.buunk.org`) | `whoami` | v1.11.0 | `platform/whoami` |
-
-!!! note "whoami is temporary"
-
-    It only proves the internal path over WARP and goes once that's settled.
-    Don't spend time updating it.
 
 ## Applications
 

@@ -6,7 +6,7 @@ icon: lucide/shield-check
 
 Make a Service reachable at `https://<name>.buunk.org` over WARP only.
 Background: [Internal access](../concepts/internal-access.md). The example
-is `whoami` (`platform/whoami/`).
+is Brainstem (`brainstem.buunk.org`, deployed from its own repo).
 
 **Before you start:** the app runs and its Service answers inside the cluster.
 

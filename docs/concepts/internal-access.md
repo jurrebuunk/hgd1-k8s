@@ -22,7 +22,7 @@ involved, so the strict VLANs stay as they are.
 ```mermaid
 flowchart LR
   dev[Laptop<br/>WARP] --> gw[Cloudflare Gateway<br/>allow / block per person]
-  gw -- "whoami.buunk.org<br/>hostname route" --> cfd[cloudflared<br/>hgd1-internal, 2 pods]
+  gw -- "brainstem.buunk.org<br/>hostname route" --> cfd[cloudflared<br/>hgd1-internal, 2 pods]
   cfd -- "CoreDNS: name → Traefik" --> tr[Traefik internal<br/>ClusterIP, TLS, HSTS]
   tr --> svc[App Service]
   gw -- "10.10.0.0/16<br/>virtual network hgd1-admin" --> adm[cloudflared hgd1-admin<br/>on the hosts]
@@ -33,13 +33,13 @@ flowchart LR
 ### Names
 
 Each internal app has a **hostname route** in Cloudflare
-(`whoami.buunk.org` → tunnel `hgd1-internal`) and **no public DNS record**.
+(`brainstem.buunk.org` → tunnel `hgd1-internal`) and **no public DNS record**.
 On WARP, Cloudflare answers the name with an address from its own range
 (`172.64.128.0/20`) and sends the connection to the tunnel; everywhere else
 the name doesn't exist. Public and internal apps share `buunk.org`; there
 is never a route for `*.buunk.org`, which would take the public apps and
 the older hostnames for everyone on WARP. A hostname route also matches its
-subdomains (`x.whoami.buunk.org`).
+subdomains (`x.brainstem.buunk.org`).
 
 Inside the cluster `cloudflared` looks the name up again: CoreDNS
 (`infrastructure/coredns/coredns-custom.yaml`) rewrites each internal name to
@@ -139,7 +139,6 @@ warp-cli vnet 21a5b1d6-194b-4826-963d-d3352e64dfe5    # default
 | Name → Traefik | `infrastructure/coredns/coredns-custom.yaml` |
 | Certificate issuers | `config/cert-manager/clusterissuers.yaml`; token `config/cert-manager/cloudflare-dns-token.sops.yaml` (the S3 endpoint's DNS token, for now) |
 | Hostname routes, Gateway rules, virtual networks | Zero Trust dashboard (or the API) |
-| Test app | `platform/whoami/` → `https://whoami.buunk.org` |
 
 ## Troubleshooting
 
