@@ -35,4 +35,23 @@ ingress:
   # buunk-hub: the people hub; everything behind its own sign-in.
   - hostname: hub.buunk.org
     service: http://hub.hub.svc.cluster.local:80
+  # Matrix (hgd1-matrix, ESS): the same split as ESS's own Ingress. Synapse's
+  # admin API and MAS's are not public (WARP or kubectl port-forward).
+  - hostname: matrix.buunk.org
+    path: ^/_synapse/admin(/.*)?$
+    service: http_status:404
+  # Legacy login, refresh and logout go to MAS (its compatibility layer).
+  - hostname: matrix.buunk.org
+    path: ^/_matrix/client/(api/v1|r0|v3|unstable)/(login|refresh|logout)(/.*)?$
+    service: http://ess-matrix-authentication-service.matrix.svc.cluster.local:8080
+  # Client and federation API: HAProxy in front of Synapse.
+  - hostname: matrix.buunk.org
+    service: http://ess-synapse.matrix.svc.cluster.local:8008
+  - hostname: element-account.buunk.org
+    path: ^/api/admin(/.*)?$
+    service: http_status:404
+  - hostname: element-account.buunk.org
+    service: http://ess-matrix-authentication-service.matrix.svc.cluster.local:8080
+  - hostname: chat.buunk.org
+    service: http://ess-element-web.matrix.svc.cluster.local:80
   - service: http_status:404
