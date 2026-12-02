@@ -9,3 +9,4 @@ resources:
   - bifrost.yaml
   - hermes.yaml
   - brainstem.yaml
+  - matrix.yaml
