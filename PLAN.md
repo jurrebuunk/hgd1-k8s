@@ -225,10 +225,11 @@ Lives in its own repo, [hgd1-cloudreve](https://github.com/jurrebuunk/hgd1-cloud
 - [ ] `lab-console` behind Keycloak, and whatever comes next: each app repo
       brings its manifests, `apps/` points Flux at it, images from GHCR roll
       out through Flux's image automation.
-- [ ] Matrix (`@name:buunk.org`, ESS Community) from
-      [hgd1-matrix](https://github.com/jurrebuunk/hgd1-matrix): its own
-      PLAN.md holds the decisions and steps. Needs here: `apps/matrix.yaml`
-      and the tunnel routes for `matrix.`, `chat.` and `element-account.`.
+- [x] Matrix (`@name:buunk.org`, ESS Community) from
+      [hgd1-matrix](https://github.com/jurrebuunk/hgd1-matrix), live
+      since 2026-12-02: `apps/matrix.yaml`, tunnel routes for `matrix.`,
+      `chat.` and `element-account.`, `element-admin.` over WARP. Its
+      PLAN.md holds the decisions and what's left.
 
 ### 9. Intranet, the people hub
 
