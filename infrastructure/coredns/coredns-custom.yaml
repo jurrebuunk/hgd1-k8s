@@ -15,3 +15,4 @@ data:
     rewrite name exact bifrost.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
     rewrite name exact brainstem.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
     rewrite name exact ai.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
+    rewrite name exact element-admin.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
