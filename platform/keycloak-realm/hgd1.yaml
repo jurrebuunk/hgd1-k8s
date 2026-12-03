@@ -340,6 +340,47 @@ clients:
           included.client.audience: bifrost
           id.token.claim: "true"
           access.token.claim: "true"
+  # Hermes kanban board (https://kanban.buunk.org over WARP, deploy/board in
+  # hgd1-hermes): OAuth2 Proxy lets in /admins only, read-only board of every
+  # agent. The secret comes from client-hermes-board.sops.yaml.
+  - clientId: hermes-board
+    name: Agent board
+    enabled: true
+    protocol: openid-connect
+    publicClient: false
+    clientAuthenticatorType: client-secret
+    secret: $(env:HERMES_BOARD_CLIENT_SECRET)
+    standardFlowEnabled: true
+    implicitFlowEnabled: false
+    directAccessGrantsEnabled: false
+    serviceAccountsEnabled: false
+    frontchannelLogout: false
+    rootUrl: https://kanban.buunk.org
+    baseUrl: /
+    redirectUris:
+      - https://kanban.buunk.org/oauth2/callback
+    webOrigins: []
+    attributes:
+      pkce.code.challenge.method: S256
+    defaultClientScopes: [basic, profile, email]
+    optionalClientScopes: []
+    protocolMappers:
+      - name: groups
+        protocol: openid-connect
+        protocolMapper: oidc-group-membership-mapper
+        config:
+          claim.name: groups
+          full.path: "true"
+          id.token.claim: "true"
+          access.token.claim: "true"
+          userinfo.token.claim: "true"
+      - name: audience
+        protocol: openid-connect
+        protocolMapper: oidc-audience-mapper
+        config:
+          included.client.audience: hermes-board
+          id.token.claim: "true"
+          access.token.claim: "true"
   # Brainstem (https://brainstem.buunk.org over WARP, deploy/ in
   # jurrebuunk/brainstem): its own OIDC login. The client roles go into the
   # ID token as "roles" and map to Brainstem roles; a person without one

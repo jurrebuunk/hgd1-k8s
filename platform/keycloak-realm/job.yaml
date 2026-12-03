@@ -41,6 +41,8 @@ spec:
               valueFrom: { secretKeyRef: { name: keycloak-client-bifrost, key: client-secret } }
             - name: BRAINSTEM_CLIENT_SECRET
               valueFrom: { secretKeyRef: { name: keycloak-client-brainstem, key: client-secret } }
+            - name: HERMES_BOARD_CLIENT_SECRET
+              valueFrom: { secretKeyRef: { name: keycloak-client-hermes-board, key: client-secret } }
             - name: KEYCLOAK_SMTP_PASSWORD
               valueFrom: { secretKeyRef: { name: keycloak-smtp, key: password } }
           resources:
