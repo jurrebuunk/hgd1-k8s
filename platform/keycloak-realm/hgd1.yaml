@@ -93,6 +93,7 @@ groups:
       bifrost: [bifrost-admin]
       brainstem: [brainstem-admin]
       cloudreve: [cloudreve-admin]
+      hermes-board: [hermes-board-admin]
       cypht: [cypht-user]
       cloudflare-zero-trust: [warp]
   - name: family
@@ -116,6 +117,10 @@ roles:
         description: Operator in Brainstem (edit and run the pipeline, no users)
       - name: brainstem-viewer
         description: Viewer in Brainstem (read only)
+    hermes-board:
+      # The board's login checks /admins; this role is what the hub shows it by.
+      - name: hermes-board-admin
+        description: May open the Hermes agent board (kanban.buunk.org)
     cloudreve:
       # Named after the app so a role mapping reads as what it grants.
       - name: cloudreve-admin
@@ -342,7 +347,8 @@ clients:
           access.token.claim: "true"
   # Hermes kanban board (https://kanban.buunk.org over WARP, deploy/board in
   # hgd1-hermes): OAuth2 Proxy lets in /admins only, read-only board of every
-  # agent. The secret comes from client-hermes-board.sops.yaml.
+  # agent. Client role hermes-board-admin is for the hub; the board checks
+  # groups. The secret comes from client-hermes-board.sops.yaml.
   - clientId: hermes-board
     name: Agent board
     enabled: true
