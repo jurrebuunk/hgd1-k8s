@@ -32,6 +32,7 @@ record), HTTPS through the internal Traefik
 | `bifrost.buunk.org` | Internal Traefik → `dashboard.bifrost:80` | admins | Bifrost dashboard; Keycloak `/admins`, shared Bifrost administrator privileges |
 | `ai.buunk.org` | Internal Traefik → `api.bifrost:80` | apps with a key | Bifrost OpenAI-compatible HTTP/SSE API; Bifrost virtual key required. Never publish CLIProxyAPI or Bifrost's loopback listener |
 | `brainstem.buunk.org` | Internal Traefik → `brainstem-web.brainstem:80` | admins | Brainstem Web UI; Keycloak login, client roles `brainstem-*` → Brainstem roles |
+| `kanban.buunk.org` | Internal Traefik → `kanban-board.hermes-board:80` | admins | Read-only kanban board of every Hermes agent ([`hgd1-hermes`](https://github.com/jurrebuunk/hgd1-hermes) `deploy/board`); Keycloak `/admins` through OAuth2 Proxy |
 | `element-admin.buunk.org` | Internal Traefik → `ess-element-admin.matrix:8080` | me | Element Admin for Matrix; it calls the public admin APIs on `matrix.` and `element-account.` |
 
 ## Apps

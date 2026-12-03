@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: keycloak-client-hermes-board
+    namespace: keycloak
+type: Opaque
+stringData:
+    client-secret: ENC[AES256_GCM,data:V7bII7ywro8hCedRPQ7aEc9mPBRW5xmky7NGpRwygMUXUMCFB9lHucoAdg==,iv:LqVcUM7Hm/X8hF7wMFPBtDYHFtmUOQpMqTuRi4lyoPk=,tag:e8PSEXMHAdxXtBjg172IkQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiZEg0VlhCU2s3cE1QenZa
+            OGRxTEQ5SEplSVB4d0lZYjNLdVZ0Tm1lUVJJCkpzZFZuTnRUcC9kdUJVRzFtc053
+            anR1TDJyVVA1TVVhWUdGMjZjS1M1LzgKLS0tIGRpaUFBRXovOUtRcXpYcG1yODB6
+            eURoTDVDclFRdFZKcGVJK3k3M3ZHWkUKsHPlQobhGhrg1VldrVyPrRiuEEKiYr5k
+            kobSndsP8rDMTJWMJn9xKijbyifWk9i0zIc0wzzUjXstc1s2dkv/NA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1fharluqqx8n8clz5an6qte8hgqrkawjz6sy23humd2awzr0vq5tsvv6xgf
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA5OEhGSU9Pb01zcnVxK2Nr
+            WEo2ZlB3bGVKME01elVLN1NpTkRQWGhlTVFZClVnQUhIZVNNdTQzL2Y1MTFWOVdp
+            SkI2MmVDUjVNZy9MMTZlaVRpakZkcTQKLS0tIDI2bzdSWkgzNFl2K0ZJMDdmaith
+            MitmMDMxaFJNTmhpaDhtdlZ4U1hTd0EKuDRbCAL9hxQJtgeDc4G5wIToH9w/IaeX
+            gZVqVrHLMCoCburlIXKwy7nZdAfUi6JZMtNWQ5vtuvevF+ALkYEEgA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age14lsxk30xq82ywvkf4l8psk55a0tkls87qx3k6u0zllyjt9tpwawsdgycxx
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-03T18:55:07Z"
+    mac: ENC[AES256_GCM,data:kryRWMpAz4v2pkunuSAoQq9DwwiifULX6MvQ41BSiIG3OxF/0CBQC9dvXQhx5AoJ0jb4pfyP+diuS1v4Lw1CuzIPYUvYfN9kdS+H9i2q8qgTwvLsIdv6Abu+ar+8hQLgQpyWKMeIzGs3Tk1MJ31kBjmjgeZzYdFWbSEdrw7DXCQ=,iv:u74IIEANmVqaT8QjJm69OmJHuyMJLTFvuZz6JzYFiwk=,tag:iCw5gyU+keIY6mxv97wjmA==,type:str]
+    version: 3.13.3
