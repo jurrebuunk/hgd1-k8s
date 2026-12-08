@@ -17,3 +17,4 @@ data:
     rewrite name exact ai.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
     rewrite name exact element-admin.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
     rewrite name exact kanban.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
+    rewrite name exact dav.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
