@@ -67,6 +67,7 @@ means changing its repo, not this one.
 | **Bifrost + CLIProxyAPI**, subscription AI gateway | [`bifrost.buunk.org`](https://bifrost.buunk.org), API [`ai.buunk.org/v1`](https://ai.buunk.org/v1) | WARP only, Keycloak admins | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | Bifrost `v2.7.0`, CLIProxyAPI `v8.1.8` | `bifrost-db` (2), `cliproxyapi-db` (2) |
 | **Brainstem**, decision runtime and Web UI | [`brainstem.buunk.org`](https://brainstem.buunk.org) | WARP only, Keycloak `brainstem-*` roles | [`brainstem`](https://github.com/jurrebuunk/brainstem) (`deploy/`) | own chart and image `2.2.0` | `brainstem-db` (2) |
 | **Matrix** (ESS Community), chat for `@name:buunk.org` | [`chat.buunk.org`](https://chat.buunk.org), server `matrix.buunk.org`, Element Admin `element-admin.buunk.org` (WARP) | Public, own Matrix accounts (MAS, made with `mas-cli`) | [`hgd1-matrix`](https://github.com/jurrebuunk/hgd1-matrix) | chart `matrix-stack 26.11.4`; own Synapse build `1.166.0-s3.1` (ESS Synapse + S3 provider) | `matrix-db` (2), S3 bucket `matrix-media` |
+| **gonic**, music streaming (Subsonic) | [`music.buunk.org`](https://music.buunk.org) | WARP only (admins, family), gonic's own accounts | [`hgd1-gonic`](https://github.com/jurrebuunk/hgd1-gonic) | upstream `sentriz/gonic:v0.23.0` | SQLite → Litestream, S3 bucket `gonic` |
 
 What to watch per app:
 
@@ -82,6 +83,10 @@ What to watch per app:
   new tag and digest in `deploy/hub.yaml`.
 - **Cypht**: upstream image, no fork. Bump the tag and digest in
   `deploy/cypht.yaml` and check that the `keycloak_login` module still works.
+- **gonic**: upstream image, no fork. Bump the tag and digest in
+  `deploy/gonic.yaml`. The library is a copy of Cloudreve's `Music/Albums`
+  (WebDAV, every 5 minutes); the database is SQLite, streamed to S3 by
+  Litestream.
 
 - **Bifrost**: both app Deployments and databases are healthy, first backups are
   complete, and ingress/TLS/authentication checks pass over WARP (hostname routes
