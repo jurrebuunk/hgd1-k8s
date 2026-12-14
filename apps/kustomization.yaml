@@ -10,3 +10,4 @@ resources:
   - hermes.yaml
   - brainstem.yaml
   - matrix.yaml
+  - gonic.yaml

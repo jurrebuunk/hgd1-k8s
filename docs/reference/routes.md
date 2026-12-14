@@ -34,6 +34,7 @@ record), HTTPS through the internal Traefik
 | `brainstem.buunk.org` | Internal Traefik → `brainstem-web.brainstem:80` | admins | Brainstem Web UI; Keycloak login, client roles `brainstem-*` → Brainstem roles |
 | `kanban.buunk.org` | Internal Traefik → `kanban-board.hermes-board:80` | admins | Read-only kanban board of every Hermes agent ([`hgd1-hermes`](https://github.com/jurrebuunk/hgd1-hermes) `deploy/board`); Keycloak `/admins` through OAuth2 Proxy |
 | `element-admin.buunk.org` | Internal Traefik → `ess-element-admin.matrix:8080` | me | Element Admin for Matrix; it calls the public admin APIs on `matrix.` and `element-account.` |
+| `music.buunk.org` | Internal Traefik → `gonic.gonic:80` | admins, family | gonic (Subsonic) for Cloudreve's `Music/Albums`; gonic's own accounts, no Keycloak login |
 
 ## Apps
 
@@ -45,6 +46,7 @@ record), HTTPS through the internal Traefik
 | Bifrost + CLIProxyAPI | <https://bifrost.buunk.org>, API <https://ai.buunk.org/v1> (WARP) | [`hgd1-bifrost`](https://github.com/jurrebuunk/hgd1-bifrost) | `apps/bifrost.yaml` | `bifrost-db` (2), `cliproxyapi-db` (2) | |
 | Brainstem | <https://brainstem.buunk.org> (WARP) | [`brainstem`](https://github.com/jurrebuunk/brainstem) (`deploy/`) | `apps/brainstem.yaml` | `brainstem-db` (2) | |
 | Matrix (ESS Community 26.11.4) | <https://chat.buunk.org>, `@name:buunk.org` | [`hgd1-matrix`](https://github.com/jurrebuunk/hgd1-matrix) | `apps/matrix.yaml` | `matrix-db` (2): `synapse`, `mas` | `matrix-media` (50 GB) |
+| gonic v0.23.0 | <https://music.buunk.org> (WARP) | [`hgd1-gonic`](https://github.com/jurrebuunk/hgd1-gonic) | `apps/gonic.yaml` | SQLite, Litestream to S3 | `gonic` (5 GB) |
 
 ## Platform services
 
