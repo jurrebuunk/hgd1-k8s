@@ -130,6 +130,24 @@ warp-cli vnet 84c40b26-4fac-4131-a48a-9db3ca63267c    # hgd1-admin
 warp-cli vnet 21a5b1d6-194b-4826-963d-d3352e64dfe5    # default
 ```
 
+### Device profiles
+
+Split Tunnels decide what goes through WARP at all. The **Default** profile
+includes `10.10.0.0/16` and the team domain. **Home PC** (above Default)
+is for my Windows PC at home: local traffic and the internet go out
+directly; only the internal apps go through Cloudflare.
+
+| Profile | Matches | Split Tunnels (Include) |
+| --- | --- | --- |
+| Home PC | Keycloak role `cloudflare-zero-trust/home-pc` (claim `roles`) and Windows | `172.64.128.0/20`, `2606:4700:cf1::/48` (hostname routes), `buunk.cloudflareaccess.com` |
+| Default | everyone else | `10.10.0.0/16`, `buunk.cloudflareaccess.com` |
+
+Other settings of Home PC are copied from Default, with the same local
+domain fallback (`lan.buunk.org` → `10.10.20.1`). The role `home-pc` is given to
+one person directly (admin console → Users → Role mapping), not through a
+group; it counts after signing in to WARP again. Home PC has no
+`10.10.0.0/16`, so it stays on the virtual network `default`.
+
 ## Configuration
 
 | Piece | Where |
@@ -138,7 +156,8 @@ warp-cli vnet 21a5b1d6-194b-4826-963d-d3352e64dfe5    # default
 | Internal Traefik | `infrastructure/traefik-internal/release.yaml` (chart 42.4.0) |
 | Name → Traefik | `infrastructure/coredns/coredns-custom.yaml` |
 | Certificate issuers | `config/cert-manager/clusterissuers.yaml`; token `config/cert-manager/cloudflare-dns-token.sops.yaml` (the S3 endpoint's DNS token, for now) |
-| Hostname routes, Gateway rules, virtual networks | Zero Trust dashboard (or the API) |
+| Hostname routes, Gateway rules, virtual networks, device profiles | Zero Trust dashboard (or the API) |
+| Role `home-pc` (device profile Home PC) | `platform/keycloak-realm/hgd1.yaml`; given to a person in the admin console |
 
 ## Troubleshooting
 

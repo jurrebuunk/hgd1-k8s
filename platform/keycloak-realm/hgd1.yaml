@@ -133,6 +133,10 @@ roles:
     cloudflare-zero-trust:
       - name: warp
         description: May connect a device to WARP (internal apps); not the admin network
+      # Given to one person directly (admin console, Users → Role mapping), not
+      # to a group: Cloudflare's device profile "Home PC" matches it.
+      - name: home-pc
+        description: WARP device profile Home PC on Windows (internal apps through Cloudflare, the rest direct)
 clients:
   # Cloudreve (https://cloudreve.buunk.org, repo hgd1-cloudreve): login
   # through its OIDC patch. The roles go into the ID token as "roles"; a
