@@ -103,6 +103,12 @@ groups:
   - name: friends
     clientRoles:
       cloudreve: [cloudreve-user]
+  # Only me (membership in the admin console). Cloudflare's device profile
+  # "Home PC" matches this group's name in the claim "groups": device
+  # profiles can't read the claim "roles".
+  - name: home-pc
+    clientRoles:
+      cloudflare-zero-trust: [home-pc]
 roles:
   client:
     bifrost:
@@ -133,8 +139,8 @@ roles:
     cloudflare-zero-trust:
       - name: warp
         description: May connect a device to WARP (internal apps); not the admin network
-      # Given to one person directly (admin console, Users → Role mapping), not
-      # to a group: Cloudflare's device profile "Home PC" matches it.
+      # Through the group home-pc (one member); the device profile matches
+      # the group, the role says what membership means.
       - name: home-pc
         description: WARP device profile Home PC on Windows (internal apps through Cloudflare, the rest direct)
 clients:
