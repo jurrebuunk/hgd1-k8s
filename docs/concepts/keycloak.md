@@ -21,6 +21,8 @@ account for every app.
 | Keycloak | 2 pods in different zones, namespace `keycloak` |
 | Database | `keycloak-db`, its own Postgres with 3 servers, backed up like every [cluster](postgres.md) |
 | Realm `hgd1` | For people and apps: settings, brute-force protection, password policy, groups `admins`, `family`, `friends` |
+| Sessions | 30 min idle / 10 h at most; with "Remember me" 14 days idle / 30 days at most |
+| Authenticator apps (OTP) | Optional per person, TOTP SHA1 6 digits 30 s; people add and remove them in the hub (Settings > Security), on Keycloak's own pages |
 | Realm `master` | Only for administrators; its address is `http://localhost:8080`, so it only works through the port-forward |
 | Public | Through the [tunnel](public-access.md); `/` and the account console redirect to the hub, `https://hub.buunk.org/`; `/admin` and `/realms/master` answer 404 |
 | Theme | `flatwork`: the buunk-auth design, built with `@flatwork-ui/react`; dark by default, light/system configurable |

@@ -8,6 +8,26 @@ displayName: buunk
 loginTheme: flatwork
 emailTheme: flatwork
 rememberMe: true
+# Sessions, in seconds. Without "Remember me" ticked at sign-in, Keycloak's
+# defaults: 30 minutes idle, 10 hours at most (one working day). With it,
+# the browser stays signed in for 14 days unused and 30 days at most, so
+# a trusted device isn't asked for the password every morning. The hub
+# keeps its own 30-day offline session (client hub below).
+ssoSessionIdleTimeout: 1800
+ssoSessionMaxLifespan: 36000
+ssoSessionIdleTimeoutRememberMe: 1209600
+ssoSessionMaxLifespanRememberMe: 2592000
+# Authenticator-app codes (OTP). Keycloak's defaults, written out because
+# they are what every authenticator app, and an Ollee watch face, can do:
+# TOTP, SHA1, 6 digits, 30 seconds, one step of clock drift either way.
+# OTP is optional per person: the browser flow asks for a code only once
+# they've set one up, which they do themselves in the hub (Settings >
+# Security, Keycloak's own CONFIGURE_TOTP page).
+otpPolicyType: totp
+otpPolicyAlgorithm: HmacSHA1
+otpPolicyDigits: 6
+otpPolicyPeriod: 30
+otpPolicyLookAheadWindow: 1
 registrationAllowed: false
 resetPasswordAllowed: true
 verifyEmail: true
