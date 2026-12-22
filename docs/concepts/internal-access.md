@@ -63,21 +63,36 @@ Gateway network rules, in order (Zero Trust → Traffic policies → Network):
 | # | Rule | Traffic | Who |
 | --- | --- | --- | --- |
 | 500 | Block | Storage `10.10.30.0/24` | everyone |
-| 1000 | Allow | `10.10.0.0/16` | me |
-| 1100 | Allow | Everything leaving through a tunnel | me |
+| 1000 | Allow | `10.10.0.0/16` | Keycloak group `admins`, or my email (one-time PIN fallback) |
+| 1100 | Allow | Everything leaving through a tunnel | Keycloak group `admins`, or my email |
 | 2000 | Block | `10.10.0.0/16` | everyone else |
+| 2050 | Allow | Everything leaving through a tunnel | Keycloak group `family` |
+| 2060 | Allow | TCP 25565 through a tunnel (Minecraft, `mc.buunk.org`) | Keycloak role `minecraft` |
 | 2100 | Block | Everything leaving through a tunnel | everyone else |
 
-Rule 2100 is the default deny for internal apps. An app for others gets an
-allow rule above it per app and group, on the hostname and the Keycloak
-group:
+The identity of rules 1000 and 1100:
+
+```text
+identity.email == "jurrebuunk@gmail.com" or any(identity.oidc_claims[*] == "groups=admins")
+```
+
+Rule 2050 comes after 2000, so `family` reaches every internal app but never
+the site. Rule 2060 names no group: it checks the client role `minecraft`
+(`any(identity.oidc_claims[*] == "roles=minecraft")`), and the realm decides
+which groups have it (`admins`, `family`, `friends`). That is the pattern for
+anything new: who gets in is decided in Keycloak, Cloudflare only checks the
+role. The apps still do their own login (Cypht and Bifrost only let
+`admins` in). Rule 2100 is the default deny for internal apps. To open an
+app to `friends`, give the app a client role on `cloudflare-zero-trust` in
+the realm, map the groups to it there, and add one allow rule above 2100 on
+the hostname and that role:
 
 ```text
 traffic:  net.sni.host == "notes.buunk.org"
-identity: any(identity.oidc_claims[*] == "groups=family")
+identity: any(identity.oidc_claims[*] == "roles=notes")
 ```
 
-Rule 2100 It matches on *Traffic
+The tunnel rules match on *Traffic
 destination: Cloudflare Tunnel* (`net.offramp.type`), not on the
 `172.64.128.0/20` addresses: Gateway evaluates network rules after it has
 mapped those back, so a rule on them never matches. The tunnel selector
@@ -91,18 +106,20 @@ with two login methods:
 
 | Login method | Policy on the WARP enrolment app | For |
 | --- | --- | --- |
-| One-time PIN | *Allow Jurre (one-time PIN only)*: my email, and the login must be the PIN | Me, and so the admin network: it doesn't depend on Keycloak or k3s |
-| buunk (Keycloak) | *Allow buunk accounts with role warp*: claim `roles` contains `warp`, login through Keycloak, my email excluded | `admins` and `family` (Keycloak client `cloudflare-zero-trust`) |
+| buunk (Keycloak) | *Allow buunk accounts with role warp*: claim `roles` contains `warp`, login through Keycloak, my email excluded | Day to day: `admins` (me as `jurre@buunk.org`: the site and every internal app) `family` (internal apps) and `friends` (only what a role opens, such as Minecraft) |
+| One-time PIN | *Allow Jurre (one-time PIN only)*: my email, and the login must be the PIN | Fallback when Keycloak or k3s is down: Gateway allows my email everything `admins` gets |
 
-Why the PIN and the exclusion: Gateway's admin rules go by email, and people
-can change their own email in Keycloak. Without them, a Keycloak account set
-to my email would enrol as me and reach `10.10.0.0/16`.
+Why the exclusion: the fallback rules go by email, and people can change
+their own email in Keycloak. Without it, a Keycloak account set to my email
+would enrol as me and reach `10.10.0.0/16`. Keycloak runs in k3s, so admin
+access through it depends on the cluster; that is what the PIN is for.
 
 Gateway sees the claims `roles` and `groups` of the Keycloak login
 (`identity.oidc_claims`). A group change counts after the person signs in
 to WARP again (Re-authenticate in the client). Someone enrolled through
-Keycloak reaches nothing internal until an app's allow rule names their
-group (rule 2100), and never the site (rule 2000).
+Keycloak reaches the internal apps with `family` (rule 2050), the site too
+with `admins` (rule 1000), Minecraft with the role `minecraft` (rule 2060),
+and nothing else (rules 2000, 2100).
 
 To let someone in: put them in `family` in Keycloak; they install the
 Cloudflare One client, enter team `buunk`, and choose **buunk (Keycloak)**.
