@@ -115,17 +115,17 @@ groups:
       cloudreve: [cloudreve-admin]
       hermes-board: [hermes-board-admin]
       cypht: [cypht-user]
-      cloudflare-zero-trust: [warp]
+      cloudflare-zero-trust: [warp, minecraft]
   - name: family
     clientRoles:
       cloudreve: [cloudreve-user]
-      cloudflare-zero-trust: [warp]
-  # warp: friends may enrol a device; Gateway lets them reach only the
-  # Minecraft server (mc.buunk.org), nothing else internal.
+      cloudflare-zero-trust: [warp, minecraft]
+  # warp: friends may enrol a device. With no group rule in Gateway they
+  # reach no internal app, only what a role opens (minecraft: mc.buunk.org).
   - name: friends
     clientRoles:
       cloudreve: [cloudreve-user]
-      cloudflare-zero-trust: [warp]
+      cloudflare-zero-trust: [warp, minecraft]
   # Only me (membership in the admin console). Cloudflare's device profile
   # "Home PC" matches this group's name in the claim "groups": device
   # profiles can't read the claim "roles".
@@ -166,6 +166,10 @@ roles:
       # the group, the role says what membership means.
       - name: home-pc
         description: WARP device profile Home PC on Windows (internal apps through Cloudflare, the rest direct)
+      # Gateway rule "allow role minecraft to Minecraft" checks only this role,
+      # so who plays is decided here, never in Cloudflare.
+      - name: minecraft
+        description: May reach the Minecraft server mc.buunk.org (TCP 25565) over WARP
 clients:
   # Cloudreve (https://cloudreve.buunk.org, repo hgd1-cloudreve): login
   # through its OIDC patch. The roles go into the ID token as "roles"; a
