@@ -4,6 +4,7 @@ namespace: cloudflared-internal
 resources:
   - deployment.yaml
   - credentials.sops.yaml
+  - egress-minecraft.yaml
 components:
   - ../../components/egress/default # Cloudflare's edge and the internal Traefik
 configMapGenerator:

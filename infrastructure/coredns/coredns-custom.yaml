@@ -4,6 +4,9 @@
 # same name as its hostname route. k3s's CoreDNS imports *.override from
 # this ConfigMap (optional, so k3s doesn't own it). Public apps are not
 # here: they resolve to Cloudflare like anywhere else.
+#
+# Non-HTTP services outside k3s get their own zone (*.server, also
+# imported by k3s) that answers with the machine's address directly.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -18,3 +21,10 @@ data:
     rewrite name exact element-admin.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
     rewrite name exact kanban.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
     rewrite name exact music.buunk.org traefik-internal.traefik-internal.svc.cluster.local answer auto
+  # Temporary Minecraft VM on hgd1-gpu1 (nix-hgd1-gpu1, vms/minecraft).
+  minecraft.server: |
+    mc.buunk.org:53 {
+      hosts {
+        10.10.20.51 mc.buunk.org
+      }
+    }

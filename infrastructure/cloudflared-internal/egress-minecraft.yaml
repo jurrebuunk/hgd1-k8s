@@ -1,0 +1,14 @@
+# mc.buunk.org: the temporary Minecraft VM on hgd1-gpu1 (nix-hgd1-gpu1,
+# vms/minecraft). egress-default blocks the site range, so allow exactly
+# this address and port. OPNsense has the matching K8S rule.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: egress-minecraft
+spec:
+  podSelector: { matchLabels: { app: cloudflared } }
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock: { cidr: 10.10.20.51/32 }
+      ports: [{ port: 25565, protocol: TCP }]
