@@ -161,7 +161,7 @@ roles:
         description: May sign in to Cypht (mail.buunk.org) with their @buunk.org mailbox
     cloudflare-zero-trust:
       - name: warp
-        description: May connect a device to WARP (internal apps); not the admin network
+        description: May connect a device to WARP; the group decides what it reaches
       # Through the group home-pc (one member); the device profile matches
       # the group, the role says what membership means.
       - name: home-pc
@@ -296,9 +296,10 @@ clients:
           introspection.token.claim: "false"
   # Cloudflare Zero Trust (team buunk): signing in to WARP with a buunk
   # account. Cloudflare lets a device enrol only with the role warp; the
-  # groups go along as the claim "groups" for Gateway rules per app
-  # (identity.oidc_claims "groups=family"). My own WARP login and the admin
-  # network stay on Cloudflare's one-time PIN, not on this. The secret comes
+  # groups go along as the claim "groups" for Gateway rules
+  # (identity.oidc_claims "groups=admins": the site and internal apps;
+  # "groups=family": internal apps). Cloudflare's one-time PIN for my
+  # gmail stays as fallback when Keycloak is down. The secret comes
   # from client-cloudflare-zero-trust.sops.yaml.
   - clientId: cloudflare-zero-trust
     name: WARP
