@@ -65,9 +65,9 @@ Gateway network rules, in order (Zero Trust → Traffic policies → Network):
 | 500 | Block | Storage `10.10.30.0/24` | everyone |
 | 1000 | Allow | `10.10.0.0/16` | Keycloak group `admins`, or my email (one-time PIN fallback) |
 | 1100 | Allow | Everything leaving through a tunnel | Keycloak group `admins`, or my email |
+| 1950 | Allow | `10.10.20.51` port 25565 through a tunnel (Minecraft and Plasmo Voice, `mc.buunk.org`) | Keycloak role `minecraft` |
 | 2000 | Block | `10.10.0.0/16` | everyone else |
 | 2050 | Allow | Everything leaving through a tunnel | Keycloak group `family` |
-| 2060 | Allow | TCP and UDP 25565 through a tunnel (Minecraft and Plasmo Voice, `mc.buunk.org`) | Keycloak role `minecraft` |
 | 2100 | Block | Everything leaving through a tunnel | everyone else |
 
 The identity of rules 1000 and 1100:
@@ -77,7 +77,10 @@ identity.email == "jurrebuunk@gmail.com" or any(identity.oidc_claims[*] == "grou
 ```
 
 Rule 2050 comes after 2000, so `family` reaches every internal app but never
-the site. Rule 2060 names no group: it checks the client role `minecraft`
+the site. Rule 1950 sits above 2000 on purpose: for a hostname route Gateway
+matches the address the tunnel resolved the name to, so a name that points
+at the site (`mc.buunk.org` → `10.10.20.51`) is caught by 2000. Names that
+point at the internal Traefik (a cluster address) are not. Rule 1950 names no group: it checks the client role `minecraft`
 (`any(identity.oidc_claims[*] == "roles=minecraft")`), and the realm decides
 which groups have it (`admins`, `family`, `friends`). That is the pattern for
 anything new: who gets in is decided in Keycloak, Cloudflare only checks the
