@@ -11,4 +11,5 @@ spec:
   egress:
     - to:
         - ipBlock: { cidr: 10.10.20.51/32 }
-      ports: [{ port: 25565, protocol: TCP }]
+      # TCP for the game, UDP for Plasmo Voice (same port).
+      ports: [{ port: 25565, protocol: TCP }, { port: 25565, protocol: UDP }]
