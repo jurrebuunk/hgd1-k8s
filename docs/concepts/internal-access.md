@@ -67,7 +67,7 @@ Gateway network rules, in order (Zero Trust → Traffic policies → Network):
 | 1100 | Allow | Everything leaving through a tunnel | Keycloak group `admins`, or my email |
 | 2000 | Block | `10.10.0.0/16` | everyone else |
 | 2050 | Allow | Everything leaving through a tunnel | Keycloak group `family` |
-| 2060 | Allow | TCP 25565 through a tunnel (Minecraft, `mc.buunk.org`) | Keycloak role `minecraft` |
+| 2060 | Allow | TCP and UDP 25565 through a tunnel (Minecraft and Plasmo Voice, `mc.buunk.org`) | Keycloak role `minecraft` |
 | 2100 | Block | Everything leaving through a tunnel | everyone else |
 
 The identity of rules 1000 and 1100:
