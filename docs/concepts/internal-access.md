@@ -121,7 +121,7 @@ Gateway sees the claims `roles` and `groups` of the Keycloak login
 (`identity.oidc_claims`). A group change counts after the person signs in
 to WARP again (Re-authenticate in the client). Someone enrolled through
 Keycloak reaches the internal apps with `family` (rule 2050), the site too
-with `admins` (rule 1000), Minecraft with the role `minecraft` (rule 2060),
+with `admins` (rule 1000), Minecraft with the role `minecraft` (rule 1950),
 and nothing else (rules 2000, 2100).
 
 To let someone in: put them in `family` in Keycloak; they install the
