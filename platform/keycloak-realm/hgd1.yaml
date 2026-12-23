@@ -126,6 +126,11 @@ groups:
     clientRoles:
       cloudreve: [cloudreve-user]
       cloudflare-zero-trust: [warp, minecraft]
+  # Minecraft only: WARP plus the role minecraft (Gateway rule 2060), no app
+  # roles, so no internal app, no Cloudreve and not the site.
+  - name: players
+    clientRoles:
+      cloudflare-zero-trust: [warp, minecraft]
   # Only me (membership in the admin console). Cloudflare's device profile
   # "Home PC" matches this group's name in the claim "groups": device
   # profiles can't read the claim "roles".

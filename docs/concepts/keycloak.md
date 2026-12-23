@@ -57,7 +57,7 @@ keycloak-config-cli with `$(env:…)`; the app repo has the same value.
 | --- | --- | --- |
 | Cloudreve | `cloudreve` | `admins` → `cloudreve-admin` (Cloudreve's Admin group, not a Keycloak admin); `family`, `friends` → `cloudreve-user`; no role, no access |
 | buunk-hub | `hub` | No roles of its own: it reads every client's roles (`resource_access` in the ID token) to show each person their apps; asks for `offline_access` for 30-day sessions |
-| WARP (Cloudflare Zero Trust) | `cloudflare-zero-trust` | `admins`, `family`, `friends` → `warp` (may enrol a device); `admins`, `family`, `friends` → `minecraft` (Gateway rule 2060: `mc.buunk.org`); groups go along as the claim `groups` for Gateway rules: `admins` reach the site and internal apps, `family` only internal apps, `friends` only what a role opens. See [Internal access](internal-access.md#signing-in-to-warp) |
+| WARP (Cloudflare Zero Trust) | `cloudflare-zero-trust` | `admins`, `family`, `friends` → `warp` (may enrol a device); `admins`, `family`, `friends`, `players` → `minecraft` (Gateway rule 2060: `mc.buunk.org`); `players` also get `warp` and nothing else (Minecraft only); groups go along as the claim `groups` for Gateway rules: `admins` reach the site and internal apps, `family` only internal apps, `friends` only what a role opens. See [Internal access](internal-access.md#signing-in-to-warp) |
 | Brainstem | `brainstem` | `admins` → `brainstem-admin` (Administrator); `brainstem-operator` and `brainstem-viewer` exist for other groups; no role, no access. Roles are synced on every sign-in |
 
 !!! note "Bifrost: shared administrator dashboard"
