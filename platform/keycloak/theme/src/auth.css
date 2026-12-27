@@ -1,8 +1,12 @@
-/* buunk-auth handoff layout, adapted to @flatwork-ui/react's fw- namespace.
-   Component styles come from the published library, not this file.
-   < 640px   full-bleed form
-   ≥ 640px   centred card
-   ≥ 1024px  split page: binary art panel | form pane */
+/* Keycloak auth layout from the "Keycloak Login — flatwork SaaS" design canvas,
+   in @flatwork-ui/react's fw- namespace. Component styles come from the
+   published library, not this file. Mobile first:
+   < 640px   full-bleed form, "buunk.org" bits band at the bottom
+   ≥ 640px   centred form (no card chrome), same band at the bottom
+   ≥ 1024px  one page: form on the right, large bits wordmark in the bottom-left */
+
+/* Bold bits of the wordmark; the file only holds "0", "1" and space. */
+@font-face{font-family:"IBM Plex Mono"; font-weight:700; font-style:normal; font-display:swap; src:url("../fonts/plex-mono-700-bits.woff2") format("woff2"); unicode-range:U+0020,U+0030-0031}
 
 html,body{margin:0; min-height:100%}
 .auth{position:relative; min-height:100vh; min-height:100dvh; display:flex; background:var(--fw-bg); color-scheme:dark}
@@ -49,7 +53,7 @@ html,body{margin:0; min-height:100%}
 .auth-lang svg{width:15px; height:15px}
 .auth-lang select{appearance:none; border:0; background:transparent; color:var(--fw-text); font:inherit; font-size:13px; cursor:pointer; padding:4px 0}
 
-.auth-main{flex:1; display:flex; flex-direction:column; padding:68px 20px 28px}
+.auth-main{flex:1; display:flex; flex-direction:column; padding:48px 20px 24px}
 .auth-card{width:100%; max-width:400px; margin:0 auto; flex:1; display:flex; flex-direction:column; gap:28px}
 .auth-back{display:inline-flex; align-self:flex-start; align-items:center; gap:6px; height:44px; padding:0 8px; margin:-12px 0 0 -8px; border-radius:var(--fw-r-sm); color:var(--fw-text) !important; font-size:14px; font-weight:500; text-decoration:none !important}
 .auth-back svg{width:16px; height:16px}
@@ -75,23 +79,28 @@ html,body{margin:0; min-height:100%}
 .otp{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:8px}
 .otp .fw-input{height:56px; padding:0; text-align:center; font-family:var(--fw-mono); font-size:22px; color:var(--fw-heading)}
 
-/* ---------- binary wordmark field (full-bleed, behind the form) ---------- */
-.auth-art{display:none; position:absolute; inset:0; z-index:0; overflow:hidden}
+/* ---------- "buunk.org" bits ----------
+   Mobile/tablet: an in-flow band at the bottom of the page (never under the form).
+   Desktop: a field in the bottom-left corner. Its font-size is (75vw - 230px) / 150, so the
+   120em-wide field always ends well left of the form (form's left edge = 75vw - 190px). */
+.auth-art{display:none; position:absolute; left:0; bottom:0; z-index:0; width:120em; height:125em; overflow:hidden; font-size:clamp(4px, calc((75vw - 230px) / 150), 8px); pointer-events:none}
+.auth-art-m{position:relative; flex:none; height:60em; overflow:hidden; font-size:clamp(3px, calc((100vw - 24px) / 114), 6px); pointer-events:none}
 .auth-pane{z-index:1}
-.bin{position:absolute; top:0; left:0; margin:0; padding:0; font:400 12px/18px var(--fw-mono); letter-spacing:.6em; white-space:normal; user-select:none; pointer-events:none}
-.bin-row{display:block; height:18px; white-space:pre}
+.bin{position:absolute; left:0; bottom:0; margin:0; padding:0; font:400 1em/1.25em var(--fw-mono); letter-spacing:.4em; white-space:normal; user-select:none}
+.bin-row{display:block; height:1.25em; white-space:pre}
 .bin-f{color:var(--fw-border)}
 .bin-m{color:var(--fw-border-strong)}
-.bin-a{color:var(--fw-accent)}
-.bin-h{color:#d7ffc3}
-.fw[data-theme="light"] .bin-h{color:var(--fw-accent-hover); font-weight:500}
+.bin-a{color:var(--fw-accent); font-weight:700}
+.bin-h{color:#d7ffc3; font-weight:700}
+.bin-e{color:var(--fw-accent); opacity:.5}                 /* soft edge bits: partly covered cells of the letters */
+.fw[data-theme="light"] .bin-h{color:var(--fw-accent-hover)}
+@media(prefers-color-scheme:light){.fw[data-theme="system"] .bin-h{color:var(--fw-accent-hover)}}
 
-/* ≥ 640px: centred card */
+/* ≥ 640px: centred form */
 @media (min-width:640px){
-  .auth-art{display:block}
   .auth-lang{top:16px; right:20px}
   .auth-main{justify-content:center; padding:72px 24px}
-  .auth-card{flex:none; padding:40px; background:var(--fw-surface); border:1px solid var(--fw-border); border-radius:var(--fw-r-lg); gap:24px}
+  .auth-card{flex:none; gap:24px}
   .auth-title{font-size:22px}
   .auth-sub{font-size:14px}
   .auth .fw-input{height:40px; font-size:14px}
@@ -104,10 +113,12 @@ html,body{margin:0; min-height:100%}
   .otp .fw-input{height:52px}
 }
 
-/* ≥ 1024px: split page — the form pane covers the right of the wordmark */
+/* ≥ 1024px: one page — form on the right half (no pane chrome), wordmark on the left */
 @media (min-width:1024px){
-  .auth-pane{flex:0 0 48%; margin-left:auto; background:var(--fw-surface); border-left:1px solid var(--fw-border)}
+  .auth-art{display:block}
+  .auth-art-m{display:none}
+  .auth-pane{flex:0 0 50%; margin-left:auto}
   .auth-lang{top:20px; right:24px}
   .auth-main{padding:72px 56px}
-  .auth-card{padding:0; background:transparent; border:0; border-radius:0; max-width:380px}
+  .auth-card{max-width:380px}
 }

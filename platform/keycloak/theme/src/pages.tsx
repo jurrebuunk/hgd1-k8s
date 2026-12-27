@@ -1,5 +1,5 @@
 import { ButtonLink, Checkbox, Field, Input, InputGroup, Radio } from "@flatwork-ui/react";
-import { Back, FieldError, Glyph, HeroIcon, PasswordToggle, Submit } from "./components";
+import { Back, FieldError, Glyph, PasswordToggle, Submit } from "./components";
 import { Raw, If, ftl, msg } from "./freemarker";
 
 const credentialsError = "messagesPerField.existsError('username','password')";
@@ -18,8 +18,7 @@ export function SignIn() {
     <Raw source={'<#import "passkeys.ftl" as passkeys>'} />
     <Raw source="<#assign resetSent = message?has_content && message.type == 'success' && message.summary == msg('emailSentMessage')>" />
     <Start args="displayMessage=!resetSent displayInfo=!resetSent && realm.password && realm.registrationAllowed && !registrationDisabled??" />
-    <Section first name="icon" /><If test="resetSent"><HeroIcon name="mail" /></If>
-    <Section name="header" /><Raw source={'<#if resetSent>${msg("fwCheckEmail")}<#else>${msg("fwSignIn")}</#if>'} />
+    <Section first name="header" /><Raw source={'<#if resetSent>${msg("fwCheckEmail")}<#else>${msg("fwSignIn")}</#if>'} />
     <Section name="subtitle" /><Raw source={'<#if resetSent>'} /><Subtitle message="fwResetSent" /><Raw source="<#else>" /><Subtitle message="fwSignInSubtitle" /><Raw source="</#if>" />
     <Section name="form" />
     <If test="resetSent"><div className="auth-form"><ButtonLink variant="primary" size="lg" block href={ftl('${url.loginUrl}')}>{msg("fwBackToSignIn")}</ButtonLink><If test="realm.resetPasswordAllowed"><ButtonLink variant="ghost" size="lg" block href={ftl('${url.loginResetCredentialsUrl}')}>{msg("fwDifferentEmail")}</ButtonLink></If></div></If>
@@ -62,8 +61,7 @@ export function SignIn() {
 export function Otp() {
   return <>
     <Start args="displayMessage=!messagesPerField.existsError('totp')" />
-    <Section first name="back" /><Back restart />
-    <Section name="icon" /><HeroIcon name="phone" />
+    <Section first name="back" /><Back restart label="fwBack" />
     <Section name="header" />{msg("fwOtpTitle")}
     <Section name="subtitle" /><Subtitle message="fwOtpSubtitle" />
     <Section name="form" />
@@ -91,8 +89,7 @@ export function Otp() {
 export function ResetPassword() {
   return <>
     <Start args="displayMessage=!messagesPerField.existsError('username')" />
-    <Section first name="back" /><Back />
-    <Section name="icon" /><HeroIcon name="lock" />
+    <Section first name="back" /><Back label="fwSignIn" />
     <Section name="header" />{msg("fwResetTitle")}
     <Section name="subtitle" /><Subtitle message="fwResetSubtitle" />
     <Section name="form" />
@@ -112,8 +109,7 @@ export function Info() {
   return <>
     <Raw source="<#assign resetSent = message?has_content && message.type == 'success' && message.summary == msg('emailSentMessage')>" />
     <Start args="displayMessage=false" />
-    <Section first name="icon" /><If test="resetSent"><HeroIcon name="mail" /></If>
-    <Section name="header" />
+    <Section first name="header" />
     <Raw source={'<#if resetSent>${msg("fwCheckEmail")}<#elseif messageHeader??>${kcSanitize(msg(messageHeader))?no_esc}<#else>${message.summary}</#if>'} />
     <Section name="form" />
     <div id="kc-info-message" className="auth-form">
