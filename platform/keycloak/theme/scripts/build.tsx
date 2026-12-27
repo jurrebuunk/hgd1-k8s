@@ -26,6 +26,7 @@ for (const [file, element] of Object.entries({
   "login-reset-password.ftl": <ResetPassword />,
   "info.ftl": <Info />,
   "binary.ftl": <BinaryWordmark />,
+  "binary-mobile.ftl": <BinaryWordmark mobile />,
 })) {
   await writeFile(resolve(root, file), compile(element));
 }
@@ -38,6 +39,8 @@ await writeFile(resolve(root, "flatwork.css"), "/* Generated from @flatwork-ui/r
 for (const font of ["geist-400", "geist-500", "geist-600", "plex-mono-400"]) {
   await copyFile(resolve(assets, `fonts/${font}.woff2`), resolve(root, `${font}.woff2`));
 }
+// The wordmark bits are bold Plex Mono; ship only the glyphs "0", "1" and space.
+await copyFile(resolve(root, "src/plex-mono-700-bits.woff2"), resolve(root, "plex-mono-700-bits.woff2"));
 await copyFile(resolve(root, "src/auth.css"), resolve(root, "auth.css"));
 await copyFile(resolve(root, "src/auth.js"), resolve(root, "auth.js"));
 console.log("Built Flatwork React components → Keycloak templates, CSS, JS and local fonts.");

@@ -58,6 +58,7 @@ spec:
                 - { key: login-reset-password.ftl, path: login/login-reset-password.ftl }
                 - { key: info.ftl, path: login/info.ftl }
                 - { key: binary.ftl, path: login/binary.ftl }
+                - { key: binary-mobile.ftl, path: login/binary-mobile.ftl }
                 - { key: messages_en.properties, path: login/messages/messages_en.properties }
                 - { key: messages_nl.properties, path: login/messages/messages_nl.properties }
                 - { key: flatwork.css, path: login/resources/css/flatwork.css }
@@ -68,6 +69,7 @@ spec:
                 - { key: geist-500.woff2, path: login/resources/fonts/geist-500.woff2 }
                 - { key: geist-600.woff2, path: login/resources/fonts/geist-600.woff2 }
                 - { key: plex-mono-400.woff2, path: login/resources/fonts/plex-mono-400.woff2 }
+                - { key: plex-mono-700-bits.woff2, path: login/resources/fonts/plex-mono-700-bits.woff2 }
                 - { key: email-theme.properties, path: email/theme.properties }
                 - { key: email-template.ftl, path: email/html/template.ftl }
                 - { key: email-password-reset.ftl, path: email/html/password-reset.ftl }

@@ -33,14 +33,14 @@ export function Layout({ assetVersion }: { assetVersion: string }) {
     <FlatworkRoot className="auth" mode={ftl("${properties.fwColorMode!'dark'}") as "dark"}>
       <aside className="auth-art" aria-hidden="true"><Raw source={'<#include "binary.ftl">'} /></aside>
       <div className="auth-pane">
-        <label className="auth-lang"><Glyph name="globe" />
-          <span className="auth-sr-only">{msg("fwLanguage")}</span>
-          <Raw source={`<#if realm.internationalizationEnabled && locale.supported?size gt 1>
-<select data-locale-select aria-label="\${msg('fwLanguage')}">
+        <If test="realm.internationalizationEnabled && locale.supported?size gt 1">
+          <label className="auth-lang"><Glyph name="globe" />
+            <span className="auth-sr-only">{msg("fwLanguage")}</span>
+            <Raw source={`<select data-locale-select aria-label="\${msg('fwLanguage')}">
 <#list locale.supported as l><option value="\${l.url}" <#if l.label == locale.current>selected</#if>>\${l.languageTag?upper_case}</option></#list>
-</select>
-<#else><span aria-label="\${msg('fwLanguage')}">\${lang?upper_case}</span></#if>`} />
-        </label>
+</select>`} />
+          </label>
+        </If>
         <main className="auth-main">
           <section className="auth-card" aria-labelledby="kc-page-title">
             <Raw source={'<#nested "back">'} />
@@ -65,6 +65,7 @@ export function Layout({ assetVersion }: { assetVersion: string }) {
             <If test="displayInfo"><div id="kc-info" className="auth-bottom"><Raw source={'<#nested "info">'} /></div></If>
           </section>
         </main>
+        <aside className="auth-art-m" aria-hidden="true"><Raw source={'<#include "binary-mobile.ftl">'} /></aside>
       </div>
     </FlatworkRoot>
     <Raw source="</body></html></#macro>" />

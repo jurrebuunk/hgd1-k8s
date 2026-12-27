@@ -2,17 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { buildBinary } from '../src/binary.mjs';
+import { desktopBinary, mobileBinary } from '../src/binary.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFile(new URL(name, root), 'utf8');
 
-test('binary wordmark keeps the handoff geometry and deterministic seed', () => {
-  const rows = buildBinary();
-  assert.equal(rows.length, 64);
-  for (const row of rows) assert.equal(row.segs.map(segment => segment.text).join('').length, 112);
-  assert.deepEqual(rows, buildBinary());
-  assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'), '334fd587026bd4273da75de22af433a450726c150d981ec1f277a67992bf47e4');
+test('binary wordmark keeps the design canvas geometry and deterministic seed', () => {
+  for (const [build, rows, cols, hash] of [
+    [desktopBinary, 100, 120, '6539a94df8514748865a6865738b5264eb06953d76056ec8c7c38f077dcfbaea'],
+    [mobileBinary, 48, 118, '6a807db6259a8a6922a1f53c48ba2d05dd9d9293a7242123aab75b20fb48ce63'],
+  ]) {
+    const field = build();
+    assert.equal(field.length, rows);
+    for (const row of field) assert.equal(row.segs.map(segment => segment.text).join('').length, cols);
+    assert.deepEqual(field, build());
+    assert.equal(createHash('sha256').update(JSON.stringify(field)).digest('hex'), hash);
+  }
 });
 
 test('all generated templates contain resolved FreeMarker, not build tokens', async () => {

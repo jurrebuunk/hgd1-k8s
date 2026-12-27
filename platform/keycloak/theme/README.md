@@ -1,8 +1,9 @@
 # buunk auth · Flatwork Keycloak theme
 
-The `buunk-auth.zip` handoff, implemented using **`@flatwork-ui/react` 0.2.0**.
+The auth screens of the "Keycloak Login — flatwork SaaS" design canvas
+(mobile and desktop), implemented using **`@flatwork-ui/react` 0.2.0**.
 Sign-in, OTP, password reset and reset confirmation share the same shell and
-binary wordmark. Keycloak 26.8.2 still handles authentication server-side.
+"buunk.org" bits wordmark. Keycloak 26.8.2 still handles authentication server-side.
 
 ## Source and generated files
 
@@ -13,8 +14,9 @@ Edit **`src/`**, not the generated `.ftl`, `flatwork.css`, `auth.css` or `auth.j
 | `src/layout.tsx` | Shared FlatworkRoot, language selector, alerts and Keycloak session checks |
 | `src/pages.tsx` | Sign-in (including reset-sent confirmation), OTP, password-reset and result templates |
 | `src/components.tsx` | Shared library-based fields/actions, icons and BinaryWordmark |
-| `src/binary.mjs` | Unchanged deterministic handoff geometry (seed 1729) |
-| `src/auth.css` | Handoff's mobile/tablet/desktop layout, using the library's `--fw-*` tokens |
+| `src/binary.mjs` | The canvas's deterministic bits field (seed 1729): desktop 120×100, mobile 118×48 |
+| `src/auth.css` | The canvas's mobile/tablet/desktop layout, using the library's `--fw-*` tokens |
+| `src/plex-mono-700-bits.woff2` | Bold IBM Plex Mono subset to "0", "1" and space, for the wordmark bits |
 | `src/auth.js` | Password visibility, OTP input enhancement, locale navigation and duplicate-submit prevention |
 | `src/freemarker.tsx` | Explicit FreeMarker placeholders; only registered expressions bypass React escaping |
 | `scripts/build.tsx` | React server rendering → FreeMarker; copies published library CSS and fonts |
@@ -43,11 +45,17 @@ checks that generated files are current.
 
 ## Design and behaviour
 
-- **<640px:** full-bleed form, no decorative background/card; 48px inputs and
-  primary actions, with 16px input text to prevent mobile focus zoom.
-- **640–1023px:** centred 400px bordered card over the binary wordmark.
-- **≥1024px:** a right-hand pane occupying 48%; borderless 380px form.
-- No header, logo, footer, realm badge or fake providers.
+- **<640px:** full-bleed form; 48px inputs and primary actions, with 16px input
+  text to prevent mobile focus zoom. The "buunk.org" bits sit in a band at the
+  bottom of the page, below the form, never under it.
+- **640–1023px:** centred 400px form without card chrome, same bottom band.
+- **≥1024px:** one page: a borderless 380px form in the right half and the bits
+  wordmark in the bottom-left corner.
+- The bits scale with the viewport: the desktop field's font-size is
+  `clamp(4px, (75vw - 230px) / 150, 8px)`, so its 120em width always ends left
+  of the form; the mobile band's is `clamp(3px, (100vw - 24px) / 114, 6px)`.
+- No header, logo, footer, realm badge or fake providers. The language selector
+  only appears when the realm offers more than one language.
 - Dark by default, as supplied. Set `fwColorMode` to `light` or `system` in
   `theme.properties` to change this; the library supplies all colour tokens.
 - Credential errors are announced above sign-in and mark both inputs invalid.

@@ -1,7 +1,7 @@
 import { Alert, Button, ButtonLink } from "@flatwork-ui/react";
 import type { ReactNode } from "react";
 import { Raw, If, ftl, msg } from "./freemarker";
-import { buildBinary } from "./binary.mjs";
+import { desktopBinary, mobileBinary } from "./binary.mjs";
 
 export function Glyph({ name }: { name: "globe" | "back" | "eye" | "phone" | "lock" | "mail" | "alert" | "provider" }) {
   const paths: Record<typeof name, ReactNode> = {
@@ -17,16 +17,12 @@ export function Glyph({ name }: { name: "globe" | "back" | "eye" | "phone" | "lo
   return <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-export function BinaryWordmark() {
-  return <div className="bin">{buildBinary().map((row, i) => <span className="bin-row" key={i}>{row.segs.map((seg, j) => <span className={seg.cls} key={j}>{seg.text}</span>)}</span>)}</div>;
+export function BinaryWordmark({ mobile = false }: { mobile?: boolean }) {
+  return <div className="bin">{(mobile ? mobileBinary() : desktopBinary()).map((row, i) => <span className="bin-row" key={i}>{row.segs.map((seg, j) => <span className={seg.cls} key={j}>{seg.text}</span>)}</span>)}</div>;
 }
 
-export function Back({ restart = false }: { restart?: boolean }) {
-  return <ButtonLink className="auth-back" variant="link" href={ftl(restart ? '${url.loginRestartFlowUrl}' : '${url.loginUrl}')} leadingIcon={<Glyph name="back" />}>{msg("fwBackToSignIn")}</ButtonLink>;
-}
-
-export function HeroIcon({ name }: { name: "phone" | "lock" | "mail" }) {
-  return <span className="auth-icon" aria-hidden="true"><Glyph name={name} /></span>;
+export function Back({ restart = false, label }: { restart?: boolean; label: string }) {
+  return <ButtonLink className="auth-back" variant="link" href={ftl(restart ? '${url.loginRestartFlowUrl}' : '${url.loginUrl}')} leadingIcon={<Glyph name="back" />}>{msg(label)}</ButtonLink>;
 }
 
 export function PasswordToggle() {

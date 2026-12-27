@@ -24,6 +24,7 @@ configMapGenerator:
       - theme/login-reset-password.ftl
       - theme/info.ftl
       - theme/binary.ftl
+      - theme/binary-mobile.ftl
       - theme/messages_en.properties
       - theme/messages_nl.properties
       - theme/flatwork.css
@@ -34,6 +35,7 @@ configMapGenerator:
       - theme/geist-500.woff2
       - theme/geist-600.woff2
       - theme/plex-mono-400.woff2
+      - theme/plex-mono-700-bits.woff2
       # The email theme (theme/email/), one key per file.
       - email-theme.properties=theme/email/theme.properties
       - email-template.ftl=theme/email/html/template.ftl
